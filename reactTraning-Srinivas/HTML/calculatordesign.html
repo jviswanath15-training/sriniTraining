@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Calculator</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .calculator-container {
+            width: 400px;
+            background-color: #ffffff;
+            border-radius: 15px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+            padding: 30px 40px;
+            border: 3px solid #eee;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #444;
+            font-weight: 600;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            outline: none;
+            font-size: 15px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input[type="text"]:focus {
+            border-color: #6a11cb;
+            box-shadow: 0 0 5px rgba(106, 17, 203, 0.3);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        input[type="button"] {
+            flex: 1;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: none;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        #btnAdd {
+            background-color: #e63946;
+        }
+
+        #btnSub {
+            background-color: #457b9d;
+        }
+
+        #btnMul {
+            background-color: #2a9d8f;
+        }
+
+        #btnDiv {
+            background-color: #f4a261;
+        }
+
+        input[type="button"]:hover {
+            transform: scale(1.05);
+            opacity: 0.9;
+        }
+
+        .result-field {
+            background-color: #f8f9fa;
+            font-weight: bold;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 15px;
+            color: #777;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="calculator-container">
+        <h2>Calculator Page</h2>
+
+        <div class="form-group">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" value="">
+        </div>
+
+        <div class="form-group">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" value="">
+        </div>
+
+        <div class="form-group">
+            <label>Full Name is:</label>
+            <input id="fullName" class="result-field" value="">
+        </div>
+
+        <div class="form-group">
+            <label for="firstNumber">Please enter First Number:</label>
+            <input type="text" id="firstNumber" value="5">
+        </div>
+
+        <div class="form-group">
+            <label for="secondNumber">Please enter Second Number:</label>
+            <input type="text" id="secondNumber" value="5">
+        </div>
+
+        <div class="form-group">
+            <label>Result is:</label>
+            <input type="text" id="result" class="result-field" value="">
+        </div>
+
+        <div class="btn-container">
+            <input type="button" value="Add" id="btnAdd">
+            <input type="button" value="Sub" id="btnSub">
+            <input type="button" value="Mul" id="btnMul">
+            <input type="button" value="Div" id="btnDiv">
+        </div>
+
+        <div class="footer-note">Double-click Add to double the sum 🔁</div>
+    </div>
+
+    <script>
+        const addBtn = document.getElementById("btnAdd");
+        const subBtn = document.getElementById("btnSub");
+
+        // Function for Addition
+        addBtn.addEventListener("click", function () {
+            const firstName = document.getElementById("firstName").value;
+            const lastName = document.getElementById("lastName").value;
+            document.getElementById("fullName").value = `My Name is: ${firstName} ${lastName}`;
+
+            const firstValue = document.getElementById("firstNumber").value;
+            const secondValue = document.getElementById("secondNumber").value;
+            const result = Number(firstValue) + Number(secondValue);
+            document.getElementById("result").value = result;
+        });
+
+        subBtn.addEventListener("click", function () {
+            const firstValue = document.getElementById("firstNumber").value;
+            const secondValue = document.getElementById("secondNumber").value;
+            const result = Number(firstValue) - Number(secondValue);
+            document.getElementById("result").value = result;
+        });
+
+        addBtn.addEventListener("dblclick", function () {
+            const firstValue = document.getElementById("firstNumber").value;
+            const secondValue = document.getElementById("secondNumber").value;
+            const result = Number(firstValue) + Number(secondValue);
+            document.getElementById("result").value = result + result;
+        });
+    </script>
+
+</body>
+
+</html>

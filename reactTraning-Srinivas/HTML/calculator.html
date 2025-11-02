@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+
+<head> </head>
+
+
+<body>
+
+    <div style="margin-left: 30%; margin-top: 60px; width: 400px; padding: 35px; border: 5px solid #ccc ">
+        <h2>
+            Calculator page
+        </h2>
+
+        <div style="margin-top: 15px; margin-bottom: 15px">
+
+            FirstName <input type="text" value="" id="firstName" /> </div>
+        <div style="margin-top: 15px; margin-bottom: 15px">
+            LastName <input type="text" value="" id="lastName" />
+
+        </div>
+
+        Full Name is : <input id="fullName" value=""> </input>
+
+        <div style="margin-top: 15px">
+            Please enter First Number: <input type="text" value="5" id="firstNumber" />
+
+        </div>
+        <div style="margin-top: 15px">
+            Please enter Second Number: <input type="text" value="5" id="secondNumber" />
+        </div>
+
+        <div style="margin-top: 15px; margin-bottom: 15px">
+            Result is: <input type="text" value="" id="result" />
+        </div>
+
+
+
+
+        <input type="button" style="background-color: red;" value="add" id="btnAdd" />
+
+        <input type="button" value="sub" id="btnSub" />
+
+        <input type="button" value="mul" id="btnMul" />
+
+        <input type="button" value="div" id="btnDiv" />
+    </div>
+    </div>
+</body>
+
+<script>
+
+
+
+
+    const addBtn = document.getElementById("btnAdd");
+    const subBtn = document.getElementById("btnSub");
+
+
+
+    // Function for Addition
+    addBtn.addEventListener("click", function () {
+
+        const firstName = document.getElementById("firstName").value;
+
+        const lastName = document.getElementById("lastName").value;
+        const firstValue = document.getElementById("firstNumber").value;
+        const secondValue = document.getElementById("secondNumber").value;
+
+        if(firstName.trim() === "") {
+            alert(" please enter firstName");
+
+        } else if(lastName.trim() === ""){
+            alert(" please enter LastName");
+        }
+
+
+        // dYnamic Typing
+
+        document.getElementById("fullName").value = `My Name is: ${firstName}${lastName}.`;
+        // "My Name is:" +  firstName + " " + lastName;
+
+
+        const result = Number(firstValue) + Number(secondValue);
+        document.getElementById("result").value = result;
+    });
+
+    subBtn.addEventListener("click", function () {
+
+        const firstValue = document.getElementById("firstNumber").value;
+        const secondValue = document.getElementById("secondNumber").value;
+        const result = Number(firstValue) - Number(secondValue);
+        document.getElementById("result").value = result;
+    });
+
+    addBtn.addEventListener("dblclick", function () {
+        const firstValue = document.getElementById("firstNumber").value;
+        const secondValue = document.getElementById("secondNumber").value;
+        const result = Number(firstValue) + Number(secondValue);
+        document.getElementById("result").value = result + result;
+    });
+
+
+</script>
+
+</html>
+
+
+<!-- Assignment: 
+
+1) apply full design with help of AI tool with step by step 
+ 1) apply background border-color
+ 2) apply alignment 
+ 3) design buttons
+
+2) Divide html, css, script in diff files
+
+3) ask how they are refered -->
